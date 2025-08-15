@@ -1,0 +1,56 @@
+package com.yhang.yhangddd.domain.picture.service.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.yhang.yhangddd.domain.picture.entity.Picture;
+import com.yhang.yhangddd.domain.user.entity.User;
+import com.yhang.yhangddd.insfrastruture.api.aliyunai.CreateOutPaintingTaskResponse;
+import com.yhang.yhangddd.insfrastruture.common.DeleteRequest;
+import com.yhang.yhangddd.interfaces.dto.picture.*;
+import com.yhang.yhangddd.interfaces.vo.PictureVO;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.servlet.http.HttpServletRequest;
+import java.util.List;
+import java.util.Map;
+
+public interface PictureDomainService {
+
+    void doPictureReview(PictureReviewRequest pictureReviewRequest, User loginUser);
+
+    @Transactional
+    PictureVO uploadPicture(Object inputSource, PictureUploadRequest pictureUploadRequest, User loginUser);
+
+
+
+    QueryWrapper<Picture> getQueryWrapper(PictureQueryRequest pictureQueryRequest);
+
+    void fillReviewParam(Picture picture, User loginUser);
+
+    Integer uploadPictureByBatch(PictureUploadByBatchRequest pictureUploadByBatchRequest, User loginUser);
+
+    void checkAuthPicture(User loginUser, Picture picture);
+
+    List<PictureVO> searchPictureByColor(Long spaceId, String picColor, User loginUser);
+
+    void editPictureByBatch(PictureEditByBatchRequest pictureEditByBatchRequest, User loginUser);
+
+    CreateOutPaintingTaskResponse createPictureOutPaintingTask(CreatePictureOutPaintingTaskRequest createPictureOutPaintingTaskRequest, User loginUser);
+
+    Picture getById(Long id);
+
+    void remove(DeleteRequest deleteRequest,User loginUser);
+
+    void update(PictureUpdateRequest pictureUpdateRequest,User loginUser);
+
+    Page<Picture> page(Page<Picture> objectPage, QueryWrapper<Picture> queryWrapper);
+
+    boolean updateById(Picture picture);
+
+    List<Object> getListObjs(QueryWrapper<Picture> queryWrapper);
+
+    List<Map<String, Object>> getSelectMaps(QueryWrapper<Picture> queryWrapper);
+
+    Picture getOne(QueryWrapper<Picture> queryWrapper);
+}
